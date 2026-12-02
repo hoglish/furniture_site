@@ -1,0 +1,51 @@
+/* ===== Дизайн-токены и базовые стили ===== */
+:root {
+  --bg: #F6F2EA; --surface: #FFFFFF; --surface-2: #EDE7DA; --text: #1E2A22; --muted: #56625B;
+  --line: #D9D1C1; --primary: #1F4D3A; --on-primary: #FFFFFF; --primary-soft: #DCE8E0;
+  --accent: #A94B24; --danger: #B3261E; --ok: #1F6B45; --focus: #1F4D3A;
+  --shadow: 0 1px 2px rgba(30, 42, 34, .06), 0 8px 24px rgba(30, 42, 34, .08);
+  --radius: 16px; --radius-sm: 10px; --header-h: 68px;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-head: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #141B17; --surface: #1C2620; --surface-2: #25322A; --text: #EDEAE2; --muted: #A9B5AD;
+  --line: #34443A; --primary: #8FD1AE; --on-primary: #0F1A14; --primary-soft: #26382E;
+  --accent: #E8A07B; --danger: #FF9A93; --ok: #7FD1A0; --focus: #8FD1AE;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 12px); }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 400 1rem/1.6 var(--font-body); overflow-x: hidden; }
+body.no-scroll { overflow: hidden; }
+img, svg { max-width: 100%; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 .6em; font-weight: 700; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.9rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); }
+h3, .h3 { font-family: var(--font-head); font-size: 1.2rem; margin: 0 0 .5em; }
+p { margin: 0 0 1em; }
+a { color: var(--primary); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+ul, ol { padding-left: 1.2em; }
+kbd { font: inherit; font-size: .85em; padding: .1em .45em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: var(--surface); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+main:focus { outline: none; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; left: 12px; top: -60px; z-index: 1000; padding: 10px 16px; background: var(--primary); color: var(--on-primary); border-radius: 10px; transition: top .2s; }
+.skip-link:focus { top: 12px; }
+.container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 16px; }
+.section { padding-block: 32px 56px; }
+.section-sm { padding-block: 32px 0; }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 62ch; }
+.muted { color: var(--muted); }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: var(--accent); font-weight: 700; margin-bottom: .8em; }
+.prose { max-width: 780px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* Круговая смена темы (View Transitions) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }

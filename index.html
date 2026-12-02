@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Дубрава — мебель для дома и офиса</title>
+  <meta name="description" content="Интернет-магазин мебели: диваны, кресла, столы, шкафы и кровати. Конфигуратор, планировщик комнаты, рассрочка 0%." />
+  <meta name="theme-color" content="#F6F2EA" id="metaTheme" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Дубрава" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Дубрава — мебель для дома и офиса" />
+  <meta property="og:description" content="Диваны, кресла, столы и шкафы. Конфигуратор мебели и планировщик комнаты." />
+  <meta property="og:image" content="/images/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    // Применяем сохранённую тему до отрисовки, чтобы не было «мигания».
+    (function () {
+      var t = null;
+      try { t = JSON.parse(localStorage.getItem('dubrava:theme')); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.style.colorScheme = t;
+    })();
+  </script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FurnitureStore","name":"Дубрава","telephone":"+7 (968) 472-35-65","email":"info@taktil.ru","address":{"@type":"PostalAddress","addressLocality":"Москва","streetAddress":"Фрунзенская наб., 12"},"openingHours":"Mo-Su 10:00-20:00"}
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <noscript>Для работы сайта «Дубрава» включите JavaScript в браузере.</noscript>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
